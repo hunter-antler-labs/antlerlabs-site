@@ -83,6 +83,15 @@
     background: var(--ink);
   }
 
+  .shot-wrap { position: relative; display: inline-block; max-width: 100%; }
+  .play {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 84px; height: 84px; border-radius: 50%; border: 0; cursor: pointer;
+    background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center;
+  }
+  .play.show { display: flex; }
+  .play svg { width: 34px; height: 34px; margin-left: 6px; fill: #fff; }
+
   footer {
     padding: 40px 24px 56px;
     text-align: center;
@@ -124,20 +133,27 @@
     <p>Hunt upland birds across real places with your bird dog. Your dog finds the birds. When they flush, tap to shoot.</p>
     <a class="store" href="https://apps.apple.com/app/id6833706795"><img src="assets/download-on-the-app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
   </div>
+  <div class="shot-wrap">
   <video class="shot" src="assets/on-point-preview.mp4?v=1.3" poster="assets/on-point-preview.jpg?v=1.3" width="560" height="1214" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-label="On Point gameplay"></video>
+    <button class="play" type="button" aria-label="Play video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg></button>
+  </div>
 </main>
 <script>
-// In-app browsers (TikTok, Instagram) often ignore autoplay. Try again, then start on the first touch or scroll.
+// In-app browsers (TikTok, Instagram) often block autoplay. Retry on any tap, and show a play button if it still won't start.
 (function () {
-  var v = document.querySelector("video.shot");
+  var v = document.querySelector("video.shot"), btn = document.querySelector(".play");
   if (!v) return;
   v.muted = true;
   function go() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-  go();
-  ["touchstart", "click", "scroll"].forEach(function (e) {
-    window.addEventListener(e, go, { once: true, passive: true });
+  v.addEventListener("playing", function () { btn.classList.remove("show"); });
+  btn.addEventListener("click", function (e) { e.stopPropagation(); go(); });
+  v.addEventListener("click", go);
+  ["touchend", "click"].forEach(function (e) {
+    document.addEventListener(e, function () { if (v.paused) go(); }, { passive: true });
   });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) go(); });
+  go();
+  setTimeout(function () { if (v.paused) btn.classList.add("show"); }, 1200);
 })();
 </script>
 
