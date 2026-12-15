@@ -124,8 +124,22 @@
     <p>Hunt upland birds across real places with your bird dog. Your dog finds the birds. When they flush, tap to shoot.</p>
     <a class="store" href="https://apps.apple.com/app/id6833706795"><img src="assets/download-on-the-app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
   </div>
-  <video class="shot" src="assets/on-point-preview.mp4?v=1.3" poster="assets/on-point-preview.jpg?v=1.3" width="560" height="1214" autoplay muted loop playsinline preload="metadata" aria-label="On Point gameplay"></video>
+  <video class="shot" src="assets/on-point-preview.mp4?v=1.3" poster="assets/on-point-preview.jpg?v=1.3" width="560" height="1214" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-label="On Point gameplay"></video>
 </main>
+<script>
+// In-app browsers (TikTok, Instagram) often ignore autoplay. Try again, then start on the first touch or scroll.
+(function () {
+  var v = document.querySelector("video.shot");
+  if (!v) return;
+  v.muted = true;
+  function go() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  go();
+  ["touchstart", "click", "scroll"].forEach(function (e) {
+    window.addEventListener(e, go, { once: true, passive: true });
+  });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) go(); });
+})();
+</script>
 
 <footer id="support">
   <p class="help">Need help with one of our games? Email <a href="mailto:hunter@antlerlabs.app?subject=Support">hunter@antlerlabs.app</a>.</p>
