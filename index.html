@@ -74,8 +74,9 @@
   }
   .card > div:first-child { text-align: center; }   /* icon, name, line and badge stacked down the middle */
   .card p { color: var(--muted); max-width: 30em; margin: 0 auto; }
-  .store { display: inline-block; margin-top: 28px; }
-  .store img { height: 54px; width: auto; }
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
+  .store { display: inline-block; }
+  .store img { height: 54px; width: auto; display: block; }
   .shot {
     border-radius: 28px;
     border: 8px solid var(--ink);
@@ -131,7 +132,10 @@
     <span class="icon-tile"><img src="assets/on-point-icon.png" alt="" width="512" height="512"></span>
     <h1>On Point: Upland Bird Hunting</h1>
     <p>Hunt upland birds across real places with your bird dog. Your dog finds the birds. When they flush, tap to shoot.</p>
-    <a class="store" href="https://apps.apple.com/app/id6833706795"><img src="assets/download-on-the-app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
+    <div class="stores">
+      <a class="store" href="https://apps.apple.com/app/id6833706795"><img src="assets/download-on-the-app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.antlerlabs.onpoint"><img src="assets/get-it-on-google-play.png" alt="Get it on Google Play" width="181" height="54"></a>
+    </div>
   </div>
   <div class="shot-wrap">
   <video class="shot" src="assets/on-point-preview.mp4?v=1.3" poster="assets/on-point-preview.jpg?v=1.3" width="560" height="1214" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-label="On Point gameplay"></video>
